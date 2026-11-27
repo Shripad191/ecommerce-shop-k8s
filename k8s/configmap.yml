@@ -1,10 +1,31 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: online-shop-config
-  namespace: online-shop-prod
+  name: ecommerce-shop-nginx
+  namespace: ecommerce-shop
 data:
-  NODE_ENV: "production"
-  HOST: "0.0.0.0"
-  PORT: "5173"
-  VITE_HOST: "0.0.0.0"
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        location /assets/ {
+            expires 30d;
+            add_header Cache-Control "public, immutable";
+        }
+
+        location = /health {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+
+        gzip on;
+        gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+    }

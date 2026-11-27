@@ -1,32 +1,11 @@
-# Ignore node_modules
 node_modules
-
-# Ignore logs
-logs
-*.log
-npm-debug.log*
-
-# Ignore environment variables
-.env
-
-# Ignore build directories
 dist
-build
-
-# Ignore Docker files
+.git
+.gitignore
+*.log
+.env
 Dockerfile
+.dockerignore
 docker-compose.yml
-
-# Ignore temporary files
-tmp
-*.tmp
-*.swp
-
-# Additonal
-
-CONTRIBUTING.md
-LICENSE
+k8s
 README.md
-docker_installation.sh
-ROADMAP.md
-COMMANDS.md

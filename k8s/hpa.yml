@@ -1,25 +1,19 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: online-shop
-  namespace: online-shop-prod
+  name: ecommerce-shop
+  namespace: ecommerce-shop
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: online-shop
+    name: ecommerce-shop
   minReplicas: 2
   maxReplicas: 5
   metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 70
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 80
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
