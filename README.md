@@ -2,7 +2,9 @@
 
 A React e-commerce web app, containerized with a multi-stage Docker build and deployed to a 3-node Kubernetes cluster (kind) with an Ingress, a ConfigMap-managed Nginx config, health probes and CPU-based autoscaling.
 
-![App running on Kubernetes](docs/screenshots/01-app-in-browser.png)
+![App running on Kubernetes]
+<img width="1917" height="971" alt="01-app-in-browser" src="https://github.com/user-attachments/assets/bc0ca72d-405b-4c7b-a595-68093e92d40f" />
+
 
 > The application source is based on [online_shop](https://github.com/iemafzalhassan/online_shop) (MIT license). The Docker, Nginx and Kubernetes setup in this repository is my own work, written from scratch.
 
@@ -82,7 +84,9 @@ curl http://localhost:8080/health      # ok
 
 Open `http://<server-ip>:8080`.
 
-![docker ps showing a healthy container](docs/screenshots/02-docker-healthy.png)
+![docker ps showing a healthy container]
+<img width="1917" height="915" alt="02-docker-healthy" src="https://github.com/user-attachments/assets/7ab995d1-a898-48c5-94f6-8461bb9ad6b6" />
+
 
 ---
 
@@ -95,7 +99,9 @@ kind create cluster --config k8s/kind-config.yml
 kubectl get nodes
 ```
 
-![3 nodes Ready](docs/screenshots/03-nodes.png)
+![3 nodes Ready]
+<img width="1917" height="910" alt="03-nodes" src="https://github.com/user-attachments/assets/7c3a4dca-f545-4ea4-b88e-8541be60c191" />
+
 
 ### 2. Install the add-ons
 
@@ -127,9 +133,13 @@ kubectl get pods -n ecommerce-shop -o wide
 kubectl get svc,ingress,hpa -n ecommerce-shop
 ```
 
-![Pods spread across both worker nodes](docs/screenshots/04-pods.png)
+![Pods spread across both worker nodes]
+<img width="1917" height="910" alt="04-pods" src="https://github.com/user-attachments/assets/42a40df8-43c1-4349-bd6a-e99db51fca79" />
 
-![Service, Ingress and HPA](docs/screenshots/05-svc-ingress-hpa.png)
+
+![Service, Ingress and HPA]
+<img width="1917" height="912" alt="05-svc-ingress-hpa" src="https://github.com/user-attachments/assets/7b6c3c80-aeb2-49b4-9728-5921f46184f5" />
+
 
 ### 4. Open the app
 
@@ -161,7 +171,9 @@ kubectl delete pod <pod-name> -n ecommerce-shop
 kubectl get pods -n ecommerce-shop
 ```
 
-![A new Pod replaces the deleted one](docs/screenshots/06-self-healing.png)
+![A new Pod replaces the deleted one]
+<img width="1917" height="917" alt="06-self-healing" src="https://github.com/user-attachments/assets/a3318cd7-ec18-4d9e-a618-eb7a18709d4d" />
+
 
 ### Autoscaling test
 
@@ -175,7 +187,9 @@ for i in 1 2 3; do
 done
 ```
 
-![HPA scaling up under load](docs/screenshots/07-hpa-scaling.png)
+![HPA scaling up under load]
+<img width="1917" height="851" alt="07-hpa-scaling" src="https://github.com/user-attachments/assets/c520a439-ebcc-4155-b534-51272d745a0e" />
+
 
 ---
 
